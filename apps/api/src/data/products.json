@@ -1,0 +1,50 @@
+[
+  {
+    "id": "p-001",
+    "name": "Classic Moleskin Jacket",
+    "category": "jackets",
+    "price": 420.00,
+    "discountPercent": 10,
+    "color": "navy",
+    "description": "Hand-crafted moleskin jacket with corduroy trim. A YCompany signature since 1987.",
+    "imageUrl": "https://placehold.co/400x500",
+    "inStock": true,
+    "sku": "YC-MJ-001"
+  },
+  {
+    "id": "p-002",
+    "name": "Tattersall Check Shirt",
+    "category": "shirts",
+    "price": 185.00,
+    "discountPercent": 0,
+    "color": "red",
+    "description": "Traditional tattersall check in superfine cotton. Classic countryside styling.",
+    "imageUrl": "https://placehold.co/400x500",
+    "inStock": true,
+    "sku": "YC-TS-001"
+  },
+  {
+    "id": "p-003",
+    "name": "Corduroy Trousers",
+    "category": "trousers",
+    "price": 210.00,
+    "discountPercent": 15,
+    "color": "tan",
+    "description": "Wide-wale corduroy with a modern slim fit. Versatile country-to-city wear.",
+    "imageUrl": "https://placehold.co/400x500",
+    "inStock": true,
+    "sku": "YC-CT-001"
+  },
+  {
+    "id": "p-004",
+    "name": "Merino Crewneck Sweater",
+    "category": "knitwear",
+    "price": 320.00,
+    "discountPercent": 0,
+    "color": "forest",
+    "description": "100% merino wool. Relaxed fit, ribbed cuffs, made in Scotland.",
+    "imageUrl": "https://placehold.co/400x500",
+    "inStock": false,
+    "sku": "YC-MC-001"
+  }
+]

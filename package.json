@@ -1,29 +1,12 @@
 {
-  "name": "shell",
-  "version": "0.1.0",
+  "name": "rimss",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint",
-    "test": "jest"
+    "dev:shell": "pnpm --filter shell dev",
+    "dev:api": "pnpm --filter api dev",
+    "dev:plugin-server": "pnpm --filter plugin-server start",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test"
   },
-  "dependencies": {
-    "@ycompany/events": "workspace:*",
-    "next": "14.2.35",
-    "react": "^18.3.0",
-    "react-dom": "^18.3.0"
-  },
-  "devDependencies": {
-    "@testing-library/jest-dom": "^6.4.0",
-    "@testing-library/react": "^16.0.0",
-    "@testing-library/user-event": "^14.5.0",
-    "@types/node": "^20.0.0",
-    "@types/react": "^18.3.0",
-    "jest": "^29.7.0",
-    "jest-environment-jsdom": "^29.7.0",
-    "ts-jest": "^29.1.0",
-    "typescript": "^5.4.0"
-  }
+  "engines": { "node": ">=20.0.0", "pnpm": ">=9.0.0" }
 }
