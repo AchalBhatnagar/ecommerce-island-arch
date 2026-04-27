@@ -1,0 +1,80 @@
+/* RIMSS — Base styles. No Tailwind. Container queries for plugin responsiveness. */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Georgia, serif; color: #1a1a1a; background: #fafaf8; }
+
+.site-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.5rem 2rem; border-bottom: 1px solid #e0dcd5;
+}
+.site-title { font-size: 1.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.5rem; padding: 2rem;
+}
+
+.product-card { background: #fff; border: 1px solid #e0dcd5; border-radius: 4px; overflow: hidden; }
+.product-card__image { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; }
+.product-card__image-wrap { position: relative; }
+.product-card__badge {
+  position: absolute; top: 0.5rem; right: 0.5rem;
+  padding: 0.2rem 0.5rem; font-size: 0.7rem; font-weight: bold;
+}
+.product-card__badge--sale { background: #c0392b; color: #fff; }
+.product-card__badge--oos { background: #666; color: #fff; }
+.product-card__info { padding: 1rem; }
+.product-card__name { font-size: 0.95rem; margin-bottom: 0.5rem; }
+.product-card__price--original { text-decoration: line-through; color: #999; margin-right: 0.5rem; }
+.product-card__price--sale { color: #c0392b; font-weight: bold; }
+
+/* Showcase */
+.page-showcase { max-width: 1100px; margin: 0 auto; padding: 2rem; }
+.back-link { display: inline-block; margin-bottom: 1.5rem; color: #555; text-decoration: none; }
+.showcase-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  container-type: inline-size; /* CSS container query root for plugins */
+}
+@container (max-width: 700px) {
+  .showcase-layout { grid-template-columns: 1fr; }
+}
+.showcase-image { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 2px; }
+.showcase-category { text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.1em; color: #888; }
+.showcase-name { font-size: 2rem; margin: 0.5rem 0 0.25rem; }
+.showcase-sku { font-size: 0.75rem; color: #aaa; margin-bottom: 1rem; }
+.showcase-price { font-size: 1.4rem; margin: 1rem 0; }
+.showcase-price--original { text-decoration: line-through; color: #999; margin-right: 0.5rem; }
+.showcase-price--sale { color: #c0392b; font-weight: bold; }
+.showcase-discount-badge { background: #c0392b; color: #fff; font-size: 0.75rem; padding: 0.2rem 0.5rem; margin-left: 0.5rem; }
+.showcase-description { line-height: 1.7; margin-bottom: 1.5rem; color: #444; }
+.showcase-oos { color: #999; font-style: italic; }
+.btn-add-to-cart {
+  width: 100%; padding: 1rem; background: #1a1a1a; color: #fff;
+  border: none; font-size: 1rem; letter-spacing: 0.05em; cursor: pointer;
+  text-transform: uppercase;
+}
+.btn-add-to-cart:disabled { background: #4a7a4a; cursor: default; }
+
+/* Plugin mount point — container query context */
+#plugin-offers-mount {
+  container-type: inline-size;
+  container-name: offers-slot;
+  min-height: 4rem;
+}
+
+/* Search page */
+.page-search { max-width: 1100px; margin: 0 auto; }
+.search-heading { padding: 1.5rem 2rem 0.5rem; font-size: 1.5rem; }
+.search-container { padding: 1rem 2rem; }
+.search-controls { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; margin-bottom: 2rem; }
+.search-input { flex: 1 1 250px; padding: 0.75rem; border: 1px solid #ccc; font-size: 1rem; }
+.search-filters { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+.search-filters select { padding: 0.6rem; border: 1px solid #ccc; }
+.filter-checkbox { display: flex; gap: 0.4rem; align-items: center; }
+.btn-search { padding: 0.75rem 1.5rem; background: #1a1a1a; color: #fff; border: none; cursor: pointer; }
+.search-result-count { margin-bottom: 1rem; color: #666; font-size: 0.9rem; }
+.search-no-results { color: #888; font-style: italic; padding: 2rem 0; }
+.featured-products { padding: 2rem; }
+.featured-products h2 { margin-bottom: 1.5rem; font-size: 1.25rem; text-transform: uppercase; letter-spacing: 0.05em; }
