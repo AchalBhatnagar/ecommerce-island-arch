@@ -8,12 +8,6 @@ export default async function HomePage() {
 
   return (
     <main className="page-home">
-      <header className="site-header">
-        <h1 className="site-title">YCompany</h1>
-        <nav>
-          <a href="/search">Search Products</a>
-        </nav>
-      </header>
 
       {/* Plugin mount — OffersMount is a client component that registers the WC and renders the tag */}
       <OffersMount />

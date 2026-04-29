@@ -2,13 +2,12 @@ import { Suspense } from 'react';
 import { SearchInterface } from '@/components/SearchInterface';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { LoadingSpinner } from '@/components/LoadingSpinner';
+// import { OffersMount } from '@/components/OffersMount';
 
 export default function SearchPage() {
   return (
     <main className="page-search">
-      <header className="site-header">
-        <a href="/" className="site-title">YCompany</a>
-      </header>
+      {/* <OffersMount /> */}
       <h1 className="search-heading">Search Products</h1>
       <ErrorBoundary>
         <Suspense fallback={

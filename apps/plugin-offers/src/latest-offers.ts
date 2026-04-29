@@ -35,44 +35,114 @@ export class LatestOffers extends LitElement {
   @state() private _dismissed: Set<string> = new Set();
 
   static styles = css`
-    :host { display: block; container-type: inline-size; }
+    /* :host block — inherit shell tokens via CSS custom property inheritance */
+    :host {
+      display: block;
+      container-type: inline-size;
+      /* Inherit all visual tokens from shell */
+      background: var(--color-primary);
+      color: var(--color-primary-fg);
+      padding: var(--space-4) var(--space-8);
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      line-height: var(--leading-base);
+      transition: background var(--transition-theme), color var(--transition-theme);
+    }
     :host([hidden]) { display: none; }
 
     .offers-banner {
-      background: #1a1a1a;
-      color: #fff;
-      padding: 1rem 2rem;
       display: flex;
-      gap: 1.5rem;
+      gap: var(--space-6);
       flex-wrap: wrap;
+      align-items: flex-start;
     }
 
     /* CSS @container — responds to slot width, not viewport */
     @container (max-width: 600px) {
-      .offers-banner { flex-direction: column; padding: 1rem; }
+      :host { padding: var(--space-4); }
+      .offers-banner { 
+        flex-direction: column; 
+        gap: var(--space-4);
+      }
     }
 
     .offer-item {
       flex: 1 1 280px;
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
+      padding: 1rem;
+      gap: var(--space-2);
       position: relative;
     }
-    .offer-title { font-size: 1rem; font-weight: bold; letter-spacing: 0.05em; }
-    .offer-description { font-size: 0.85rem; opacity: 0.8; line-height: 1.5; }
+
+    .offer-title {
+      font-family: var(--font-ui);
+      font-size: var(--text-base);
+      font-weight: 600;
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+      color: var(--color-primary-fg);
+      line-height: var(--leading-snug);
+    }
+
+    .offer-description {
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      line-height: var(--leading-base);
+      color: var(--color-primary-fg);
+      opacity: 0.9;
+    }
+
     .offer-cta {
-      display: inline-block; padding: 0.4rem 1rem;
-      background: #fff; color: #1a1a1a;
-      font-size: 0.8rem; text-transform: uppercase; text-decoration: none;
-      letter-spacing: 0.05em; align-self: flex-start; margin-top: 0.25rem;
+      display: inline-block;
+      padding: var(--space-2) var(--space-4);
+      background: var(--color-primary-fg);
+      color: var(--color-primary);
+      font-family: var(--font-ui);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      text-transform: uppercase;
+      text-decoration: none;
+      letter-spacing: var(--tracking-widest);
+      align-self: flex-start;
+      margin-top: var(--space-2);
+      border-radius: var(--radius-base);
+      transition: 
+        background var(--transition-base),
+        color var(--transition-base),
+        transform var(--transition-fast);
     }
+
+    .offer-cta:hover {
+      transform: translateY(-1px);
+      background: var(--color-accent);
+      color: var(--color-primary-fg);
+    }
+
     .offer-dismiss {
-      position: absolute; top: 0; right: 0;
-      background: none; border: none; color: #aaa;
-      cursor: pointer; font-size: 1rem; padding: 0;
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: none;
+      border: none;
+      color: var(--color-primary-fg);
+      opacity: 0.6;
+      cursor: pointer;
+      font-size: var(--text-base);
+      padding: 0;
+      width: var(--space-6);
+      height: var(--space-6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-base);
+      transition: opacity var(--transition-fast), background var(--transition-fast);
     }
-    .offer-dismiss:hover { color: #fff; }
+
+    .offer-dismiss:hover {
+      opacity: 1;
+      background: rgba(255, 255, 255, 0.1);
+    }
   `;
 
   private _dismissOffer(offerId: string) {
